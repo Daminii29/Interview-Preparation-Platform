@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: prepvision-ai-interview
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt gunicorn>=22.0.0
+    startCommand: gunicorn prepvision_backend_standalone:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: SECRET_KEY
+        generateValue: true
